@@ -12,6 +12,7 @@ body {
       font-size: 20px;
       font-weight: bold;
       display: flex;
+      justify-content: center;
       align-items: center;
       svg {
         height: 100%;
@@ -37,6 +38,10 @@ body {
           list-style: none;
           text-align: center;
           a {
+            &:hover {
+              text-decoration: underline;
+              text-underline-offset: 4px;
+            }
             color: #fff;
             text-decoration: none;
           }
@@ -60,12 +65,17 @@ body {
         width: 100%;
         aspect-ratio: 16/9;
         height: auto;
-        margin: 10px 0;
+        margin-top: 10px;
         border-radius: 10px;
         display: block;
         object-fit: cover;
       }
-      #marquee {
+    }
+    #marquee-container {
+      background-color: #f5f5f5;
+      margin-bottom: 10px;
+      padding: 0 20px;
+      #marquee-content {
         display: flex;
         gap: 5px;
       }
@@ -97,6 +107,7 @@ body {
       background-color: #f5f5f5;
       h2 {
         margin-bottom: 10px;
+        text-align: center;
       }
       div {
         display: flex;
@@ -116,6 +127,9 @@ body {
           }
         }
       }
+      p {
+        text-align: center;
+      }
     }
   }
   footer {
@@ -123,5 +137,69 @@ body {
     color: #fff;
     padding: 10px;
     text-align: center;
+  }
+}
+
+@media screen and (min-width: 480px) {
+  body {
+    #contact {
+      a {
+        justify-content: left;
+      }
+    }
+    header {
+      nav {
+        ul {
+          flex-direction: row;
+          gap: 16px;
+        }
+      }
+    }
+    main {
+      section {
+        padding: 20px;
+        h2 {
+          margin-bottom: 10px;
+        }
+      }
+      #about {
+        display: flex;
+        flex-direction: row-reverse;
+        gap: 16px;
+        div {
+          flex: 1;
+        }
+      }
+      #products {
+        h2 {
+        }
+        div {
+          flex-direction: row;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 10px;
+          margin-bottom: 10px;
+          img {
+            width: calc((100% - 10px) / 2);
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 720px) {
+  body {
+    main {
+      #products {
+        h2 {
+        }
+        div {
+          img {
+            width: calc((100% - 20px) / 3);
+          }
+        }
+      }
+    }
   }
 }
